@@ -1,102 +1,59 @@
 # Student-Budget-planner
 This projects contains the code for the student budget planner.
 
-categories = ["Rent", "Food", "Transport", "Books", "Entertainment", "Misc"]
-planned = [5000, 2000, 800, 500, 800, 400]
-actual = [0,0,0,0,0,0]
-notes = ["","","","","",""]
+Student Monthly Budget Planner (Python)
+This is a super basic monthly budget tool for students who just need something quick to stop their
+money from evaporating every week. It&#39;s not clean, it&#39;s not professional, it’s just a rough little
+program that lets you write down what you planned to spend and what you actually blew through.
+That’s it.
+Problem Definition
+Most students don’t keep track of anything. Money comes in, disappears, and then they act
+surprised. This program is just a simple way to stop that from happening by giving you a place to
+dump your expenses and see, clearly, where things went sideways.
+Requirement Analysis
+The tool should let the user:
+ see a basic list of spending categories
+ add spending to any of them
+ make new categories when you realize you forgot something
+ write small notes if you want to remember why you spent it
+ check the planned money vs the actual money
+ see which categories went overboard
+ adjust the planned numbers if the whole thing turns into chaos
+Top-Down Design / Modularization
+Nothing fancy:
+1. A few lists holding categories, planned values, actual spending, and notes
+2. A function that prints the current budget table
+3. A function that adds expenses into the right category
+4. A function that totals everything and compares numbers
+5. A function that prints a simple report
+6. A tiny adjust function to fix planned amounts
+7. One main loop that just keeps asking what you want to do
+Algorithm Development (Short Explanation)
+1. Start program
+2. Show commands
+3. Let user choose
+4. Add stuff, fix stuff, or check stuff
+5. Repeat until user finally types &quot;exit&quot;
 
-def show_plan():
-    print("MONTHLY BUDGET")
-    print("Logo:", LOGO)
-    print("Category Planned Spent")
-    for i in range(len(categories)):
-        print(categories[i].ljust(13), str(planned[i]).rjust(8), str(actual[i]).rjust(8))
-
-def add_expense():
-    while True:
-        print("type category name or 'done'")
-        c = input().strip()
-        if c.lower() == "done":
-            break
-        found = -1
-        for i in range(len(categories)):
-            if categories[i].lower() == c.lower():
-                found = i
-        if found == -1:
-            print("unknown category, add new? y/n")
-            r = input().strip()
-            if r.lower() == 'y':
-                categories.append(c)
-                planned.append(0)
-                actual.append(0)
-                notes.append("")
-                found = len(categories)-1
-            else:
-                print("skip")
-                continue
-        print("enter amount")
-        try:
-            amt = float(input().strip())
-        except:
-            print("bad number")
-            continue
-        actual[found] = actual[found] + amt
-        print("add a note? or press enter")
-        n = input()
-        if n.strip() != "":
-            notes[found] = notes[found] + "; " + n
-        print("added")
-
-def calc_summary():
-    total_planned = 0
-    total_spent = 0
-    for i in range(len(planned)):
-        total_planned = total_planned + planned[i]
-    for i in range(len(actual)):
-        total_spent = total_spent + actual[i]
-    return total_planned, total_spent
-
-def print_report():
-    p, s = calc_summary()
-    show_plan()
-    print("-----------------------------")
-    print("TOTAL Planned:", p)
-    print("TOTAL Spent:", s)
-    if s > p:
-        print("You are over budget by", s - p)
-    else:
-        print("You are under budget by", p - s)
-    for i in range(len(categories)):
-        if planned[i] > 0:
-            diff = planned[i] - actual[i]
-            if diff < 0:
-                print(categories[i], "over by", -diff)
-            else:
-                print(categories[i], "left", diff)
-
-def simple_adjust():
-    for i in range(len(categories)):
-        if actual[i] > planned[i]:
-            planned[i] = planned[i] + (actual[i] - planned[i])
-
-def run():
-    while True:
-        print("commands: show, add, report, adjust, exit")
-        cmd = input().strip()
-        if cmd == 'show':
-            show_plan()
-        elif cmd == 'add':
-            add_expense()
-        elif cmd == 'report':
-            print_report()
-        elif cmd == 'adjust':
-            simple_adjust()
-            print("adjusted planned to match overspend")
-        elif cmd == 'exit':
-            break
-        else:
-            print("unknown")
-
-if __name__ == '__main__':
-    run()
+Implementation
+The tool uses:
+ plain Python lists, nothing special
+ simple loops and basic conditions
+ direct text input
+ no extra libraries
+It works anywhere Python works.
+Testing and Refinement
+Tried out cases like:
+ normal spending
+ adding wrong input
+ creating new categories on the fly
+ overspending a category
+ doing multiple rounds
+Everything behaves as expected for a rough budget tool.
+Expected Outcome
+The program helps students:
+ see what they planned vs what they actually spent
+ avoid losing track of small expenses
+ understand which category is draining their money
+It’s rough, simple, and direct — exactly enough for someone who just wants a no-nonsense monthly
+budget tracker without trying to
